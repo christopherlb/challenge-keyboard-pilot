@@ -33,5 +33,10 @@ RSpec.describe Keyboard do
       expect(subject.press('q')).to eq('p')
       expect(subject.press('w')).to eq('rp')
     end
+
+    it 'moves down qa' do
+      expect(subject.press('q')).to eq('p')
+      expect(subject.press('a')).to eq('dp')
+    end
   end
 end

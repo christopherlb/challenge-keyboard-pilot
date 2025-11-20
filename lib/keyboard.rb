@@ -28,14 +28,14 @@ class Keyboard
     result = ''
 
     target_coord = @lookup[char]
-    col_delta = target_coord.col - r
+    col_delta = target_coord.col - c
     symbol = col_delta > 0 ? 'r' : 'l'
     (col_delta.abs).times { result += symbol }
 
+    row_delta = target_coord.row - r
+    symbol = row_delta > 0 ? 'd' : 'u'
+    (row_delta.abs).times { result += symbol }
 
-    # col_delta = target_coord.col - c
-
-    result += 'p'
-    result
+    result + 'p'
   end
 end
