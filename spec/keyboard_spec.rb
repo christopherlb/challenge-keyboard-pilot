@@ -57,6 +57,10 @@ RSpec.describe Keyboard do
         expect(subject.press('w')).to eq('urp')
       end
     end
+
+    it 'fails gracefully with smilies' do
+      expect { subject.press('☺') }.to raise_error
+    end
   end
 
   describe '#reset' do

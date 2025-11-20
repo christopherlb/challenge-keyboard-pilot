@@ -33,6 +33,8 @@ class Keyboard
     result = ''
 
     target_coord = @lookup[char]
+    raise 'Keyboard does not support "' + char + '"' unless target_coord
+
     @cur = target_coord
 
     if @prefer_horiz_first
