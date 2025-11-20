@@ -17,5 +17,9 @@ RSpec.describe Typer do
       expect(mock_kb).to receive(:press).with('w').ordered
       subject.type('aw')
     end
+
+    it 'returns the concatenated moves' do
+      expect(subject.type('aw')).to eq('dprup')
+    end
   end
 end
