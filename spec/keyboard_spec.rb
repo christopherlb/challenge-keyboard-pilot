@@ -3,7 +3,8 @@ require 'keyboard'
 
 RSpec.describe Keyboard do
   let(:kb_vals) { [ %i[ q w e r ], %i[ a s d]] }
-  subject(:kb) { Keyboard.new(kb_vals) }
+  let(:prefer_horiz_first) { true }
+  subject(:kb) { Keyboard.new(kb_vals, prefer_horiz_first) }
 
   describe 'keyboard mapping' do
     it 'maps correctly' do
@@ -39,11 +40,22 @@ RSpec.describe Keyboard do
       expect(subject.press('a')).to eq('dp')
     end
 
-    it 'moves down up right qaw' do
+    it 'moves down right up qaw' do
       pre_seq = %i[q a]
       pre_seq.each { |c| subject.press(c) }
 
       expect(subject.press('w')).to eq('rup')
+    end
+
+    describe 'when we prefer vertical first' do
+      let(:prefer_horiz_first) { false }
+
+      it 'moves down up right qaw' do
+        pre_seq = %i[q a]
+        pre_seq.each { |c| subject.press(c) }
+
+        expect(subject.press('w')).to eq('urp')
+      end
     end
   end
 end

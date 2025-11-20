@@ -3,10 +3,13 @@ require 'coord'
 
 class Keyboard
   attr_accessor :lookup
-  def initialize(keyboard)
+
+  def initialize(keyboard, prefer_horiz_first = true)
     @keyboard = keyboard
     @cur = Coord.new(0,0)
     @lookup = {}
+    @prefer_horiz_first = prefer_horiz_first
+
     r = 0
     @keyboard.each do |row|
       c = 0
@@ -32,14 +35,30 @@ class Keyboard
     target_coord = @lookup[char]
     @cur = target_coord
 
-    col_delta = target_coord.col - c
-    symbol = col_delta > 0 ? 'r' : 'l'
-    (col_delta.abs).times { result += symbol }
+    if @prefer_horiz_first
+      result = move_cols(c, result, target_coord)
+      result = move_rows(r, result, target_coord)
+    else
+      result = move_rows(r, result, target_coord)
+      result = move_cols(c, result, target_coord)
+    end
 
+    result + 'p'
+  end
+
+  private
+
+  def move_rows(r, result, target_coord)
     row_delta = target_coord.row - r
     symbol = row_delta > 0 ? 'd' : 'u'
     (row_delta.abs).times { result += symbol }
+    result
+  end
 
-    result + 'p'
+  def move_cols(c, result, target_coord)
+    col_delta = target_coord.col - c
+    symbol = col_delta > 0 ? 'r' : 'l'
+    (col_delta.abs).times { result += symbol }
+    result
   end
 end
