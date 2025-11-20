@@ -19,7 +19,9 @@ class Keyboard
     end
   end
 
-  def press(char)
+  def press(key)
+    char = key.to_s
+
     r,c = @cur.row,@cur.col
     cur_char = @keyboard[r][c]
 
@@ -28,6 +30,8 @@ class Keyboard
     result = ''
 
     target_coord = @lookup[char]
+    @cur = target_coord
+
     col_delta = target_coord.col - c
     symbol = col_delta > 0 ? 'r' : 'l'
     (col_delta.abs).times { result += symbol }

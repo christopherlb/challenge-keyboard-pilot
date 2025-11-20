@@ -38,5 +38,12 @@ RSpec.describe Keyboard do
       expect(subject.press('q')).to eq('p')
       expect(subject.press('a')).to eq('dp')
     end
+
+    it 'moves down up right qaw' do
+      pre_seq = %i[q a]
+      pre_seq.each { |c| subject.press(c) }
+
+      expect(subject.press('w')).to eq('rup')
+    end
   end
 end
