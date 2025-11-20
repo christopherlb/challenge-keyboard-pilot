@@ -2,10 +2,12 @@ require 'rspec'
 require 'keyboard'
 
 RSpec.describe Keyboard do
+  let(:kb_vals) { [ %i[ q w e r ], %i[ a s d]] }
+  subject(:kb) { Keyboard.new(kb_vals) }
+
   describe 'keyboard mapping' do
     it 'maps correctly' do
-      vals = [ %i[ q w e r ], %i[ a s d]]
-      kb = Keyboard.new(vals)
+      kb = Keyboard.new(kb_vals)
       puts kb.lookup
       q = kb.lookup['q']
       expect(q.col).to eq(0)
@@ -14,6 +16,22 @@ RSpec.describe Keyboard do
       d = kb.lookup['d']
       expect(d.col).to eq(2)
       expect(d.row).to eq(1)
+    end
+  end
+
+  describe 'press' do
+    it 'presses in place for q' do
+      expect(subject.press('q')).to eq('p')
+    end
+
+    it 'presses in place for qq' do
+      expect(subject.press('q')).to eq('p')
+      expect(subject.press('q')).to eq('p')
+    end
+
+    it 'moves right qw' do
+      expect(subject.press('q')).to eq('p')
+      expect(subject.press('w')).to eq('rp')
     end
   end
 end

@@ -20,16 +20,22 @@ class Keyboard
   end
 
   def press(char)
-    if @keyboard[@cur.row][@cur.col] == char
-      return 'p'
-    end
+    r,c = @cur.row,@cur.col
+    cur_char = @keyboard[r][c]
 
-    target = find(char)
+    return 'p' if cur_char == char
+
+    result = ''
+
+    target_coord = @lookup[char]
+    col_delta = target_coord.col - r
+    symbol = col_delta > 0 ? 'r' : 'l'
+    (col_delta.abs).times { result += symbol }
 
 
-  end
+    # col_delta = target_coord.col - c
 
-  def find(char)
-
+    result += 'p'
+    result
   end
 end
