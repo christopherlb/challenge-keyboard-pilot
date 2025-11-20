@@ -46,6 +46,10 @@ class Keyboard
     result + 'p'
   end
 
+  def reset
+    @cur = Coord.new(0,0)
+  end
+
   private
 
   def move_rows(r, result, target_coord)

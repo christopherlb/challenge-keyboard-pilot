@@ -9,6 +9,7 @@ RSpec.describe Typer do
   before do
     allow(mock_kb).to receive(:press).with('a').and_return 'dp'
     allow(mock_kb).to receive(:press).with('w').and_return 'rup'
+    allow(mock_kb).to receive(:reset)
   end
 
   describe '#type' do
@@ -20,6 +21,11 @@ RSpec.describe Typer do
 
     it 'returns the concatenated moves' do
       expect(subject.type('aw')).to eq('dprup')
+    end
+
+    it 'resets the keyboard at the end' do
+      expect(mock_kb).to receive(:reset)
+      subject.type('aw')
     end
   end
 end

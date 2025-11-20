@@ -20,7 +20,7 @@ RSpec.describe Keyboard do
     end
   end
 
-  describe 'press' do
+  describe '#press' do
     it 'presses in place for q' do
       expect(subject.press('q')).to eq('p')
     end
@@ -56,6 +56,18 @@ RSpec.describe Keyboard do
 
         expect(subject.press('w')).to eq('urp')
       end
+    end
+  end
+
+  describe '#reset' do
+    it 'resets position to q' do
+      subject.press('q')
+      expect(subject.press('w')).to eq('rp')
+      expect(subject.press('w')).not_to eq('rp')
+
+      subject.reset
+      expect(subject.press('w')).to eq('rp')
+
     end
   end
 end
